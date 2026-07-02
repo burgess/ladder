@@ -186,9 +186,9 @@ enable_services() {
 
 print_result() {
   local psk password domain
-  psk="$(awk -F'= *' '/^psk/{print $2}' "$SNELL_CONF")"
-  password="$(awk -F= '/^TLS_PASSWORD=/{print $2}' "$SHADOWTLS_ENV")"
-  domain="$(awk -F= '/^TLS_DOMAIN=/{print $2}' "$SHADOWTLS_ENV")"
+  psk="$(sed -n 's/^psk[[:space:]]*=[[:space:]]*//p' "$SNELL_CONF")"
+  password="$(sed -n 's/^TLS_PASSWORD=//p' "$SHADOWTLS_ENV")"
+  domain="$(sed -n 's/^TLS_DOMAIN=//p' "$SHADOWTLS_ENV")"
 
   cat <<EOF
 
