@@ -1,4 +1,3 @@
-root@critical-pipe-4:~# cat snell_shadowtls.sh 
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
